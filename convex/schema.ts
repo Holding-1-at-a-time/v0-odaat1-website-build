@@ -68,4 +68,21 @@ export default defineSchema({
     travelTime: v.string(),
     zipCodes: v.array(v.string()),
   }).index("by_slug", ["slug"]),
+
+  // Leads from landing pages
+  leads: defineTable({
+    serviceSlug: v.string(),
+    serviceName: v.optional(v.string()),
+    customerName: v.string(),
+    customerEmail: v.string(),
+    customerPhone: v.string(),
+    vehicleType: v.string(),
+    message: v.optional(v.string()),
+    source: v.string(), // "landing_page" | "contact_form" | "booking_form"
+    status: v.string(), // "new" | "contacted" | "converted" | "lost"
+    createdAt: v.number(),
+  })
+    .index("by_service", ["serviceSlug"])
+    .index("by_status", ["status"])
+    .index("by_created", ["createdAt"]),
 })
