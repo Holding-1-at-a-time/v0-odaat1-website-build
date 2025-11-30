@@ -104,7 +104,7 @@ export const SERVICES = [
   {
     slug: "glass-treatment",
     name: "Glass Treatment",
-    shortDescription: "Water-repellent glass coating",
+    shortDescription: "Hydrophobic rain-repellent glass coating",
     price: "Starting at $70",
   },
   {
@@ -118,5 +118,11 @@ export const SERVICES = [
     name: "Pet Hair Removal",
     shortDescription: "Complete pet hair extraction and cleaning",
     price: "Starting at $110",
+  },
+  {
+    slug: "water-spot-removal",
+    name: "Water Spot Removal",
+    shortDescription: "Remove hard water stains and mineral deposits",
+    price: "Starting at $95",
   },
 ] as const

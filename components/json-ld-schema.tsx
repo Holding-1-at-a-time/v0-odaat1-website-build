@@ -126,3 +126,23 @@ export function JsonLdSchema({ type, data }: JsonLdSchemaProps) {
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 }
+
+interface ServiceSchemaProps {
+  serviceName: string
+  serviceSlug: string
+  description?: string
+  price?: string
+}
+
+export function ServiceSchema({ serviceName, serviceSlug, description, price }: ServiceSchemaProps) {
+  return (
+    <JsonLdSchema
+      type="service"
+      data={{
+        serviceName,
+        description: description || `Professional ${serviceName} service in San Antonio TX`,
+        price,
+      }}
+    />
+  )
+}
