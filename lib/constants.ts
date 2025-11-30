@@ -10,6 +10,15 @@ export const BUSINESS_INFO = {
   certifications: ["IDA Certified"],
   reviewCount: 28,
   averageRating: 5.0,
+  hours: {
+    monday: "Closed",
+    tuesday: "7:00 AM - 10:00 PM",
+    wednesday: "7:00 AM - 10:00 PM",
+    thursday: "7:00 AM - 10:00 PM",
+    friday: "7:00 AM - 10:00 PM",
+    saturday: "7:00 AM - 10:00 PM",
+    sunday: "7:00 AM - 10:00 PM",
+  },
 } as const
 
 export const SERVICE_AREAS = [
@@ -67,5 +76,47 @@ export const SERVICES = [
     name: "Engine Detailing",
     shortDescription: "Professional engine bay cleaning",
     price: "Starting at $100",
+  },
+  {
+    slug: "wheel-tire-detailing",
+    name: "Wheel & Tire Detailing",
+    shortDescription: "Deep cleaning and protection for wheels and tires",
+    price: "Starting at $60",
+  },
+  {
+    slug: "scratch-removal",
+    name: "Scratch Removal",
+    shortDescription: "Professional scratch repair and touch-up",
+    price: "Starting at $150",
+  },
+  {
+    slug: "odor-elimination",
+    name: "Odor Elimination",
+    shortDescription: "Complete odor removal and sanitization",
+    price: "Starting at $90",
+  },
+  {
+    slug: "leather-conditioning",
+    name: "Leather Conditioning",
+    shortDescription: "Professional leather care and restoration",
+    price: "Starting at $100",
+  },
+  {
+    slug: "glass-treatment",
+    name: "Glass Treatment",
+    shortDescription: "Water-repellent glass coating",
+    price: "Starting at $70",
+  },
+  {
+    slug: "chrome-polishing",
+    name: "Chrome Polishing",
+    shortDescription: "Restore shine to chrome and metal surfaces",
+    price: "Starting at $80",
+  },
+  {
+    slug: "pet-hair-removal",
+    name: "Pet Hair Removal",
+    shortDescription: "Complete pet hair extraction and cleaning",
+    price: "Starting at $110",
   },
 ] as const

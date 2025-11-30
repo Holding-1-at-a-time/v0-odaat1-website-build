@@ -22,10 +22,10 @@ export function JsonLdSchema({ type, data }: JsonLdSchemaProps) {
         priceRange: "$$",
         address: {
           "@type": "PostalAddress",
-          streetAddress: BUSINESS_INFO.address.street,
-          addressLocality: BUSINESS_INFO.address.city,
-          addressRegion: BUSINESS_INFO.address.state,
-          postalCode: BUSINESS_INFO.address.zip,
+          streetAddress: "11692 Bricken Circle",
+          addressLocality: "San Antonio",
+          addressRegion: "TX",
+          postalCode: "78233",
           addressCountry: "US",
         },
         geo: {
@@ -53,15 +53,9 @@ export function JsonLdSchema({ type, data }: JsonLdSchemaProps) {
         openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            opens: "08:00",
-            closes: "18:00",
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: "Saturday",
-            opens: "09:00",
-            closes: "15:00",
+            dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            opens: "07:00",
+            closes: "22:00",
           },
         ],
         sameAs: ["https://www.facebook.com/onedetailatatime", "https://www.instagram.com/onedetailatatime"],
@@ -81,10 +75,10 @@ export function JsonLdSchema({ type, data }: JsonLdSchemaProps) {
           telephone: BUSINESS_INFO.phone,
           address: {
             "@type": "PostalAddress",
-            streetAddress: BUSINESS_INFO.address.street,
-            addressLocality: BUSINESS_INFO.address.city,
-            addressRegion: BUSINESS_INFO.address.state,
-            postalCode: BUSINESS_INFO.address.zip,
+            streetAddress: "11692 Bricken Circle",
+            addressLocality: "San Antonio",
+            addressRegion: "TX",
+            postalCode: "78233",
           },
         },
         areaServed: {
