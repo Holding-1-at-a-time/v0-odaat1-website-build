@@ -1,3 +1,4 @@
+/* eslint-disable */
 /**
  * Generated `api` utility.
  *
@@ -7,24 +8,16 @@
  * @module
  */
 
-export const api = {
-  bookings: {
-    create: { _name: "bookings:create" },
-    getAll: { _name: "bookings:getAll" },
-    getByStatus: { _name: "bookings:getByStatus" },
-  },
-  reviews: {
-    create: { _name: "reviews:create" },
-    getAll: { _name: "reviews:getAll" },
-    getAverageRating: { _name: "reviews:getAverageRating" },
-  },
-  pillarPages: {
-    getBySlug: { _name: "pillarPages:getBySlug" },
-  },
-  clusterPages: {
-    getBySlug: { _name: "clusterPages:getBySlug" },
-    getByPillar: { _name: "clusterPages:getByPillar" },
-  },
-}
+import { anyApi, componentsGeneric } from "convex/server";
 
-export const internal = {}
+/**
+ * A utility for referencing Convex functions in your app's API.
+ *
+ * Usage:
+ * ```js
+ * const myFunctionReference = api.myModule.myFunction;
+ * ```
+ */
+export const api = anyApi;
+export const internal = anyApi;
+export const components = componentsGeneric();

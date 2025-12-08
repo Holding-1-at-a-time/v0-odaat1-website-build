@@ -8,97 +8,53 @@
  * @module
  */
 
-import type { AnyDataModel } from "convex/server"
-import type { GenericId } from "convex/values"
+import type {
+  DataModelFromSchemaDefinition,
+  DocumentByName,
+  TableNamesInDataModel,
+  SystemTableNames,
+} from "convex/server";
+import type { GenericId } from "convex/values";
+import schema from "../schema.js";
 
 /**
  * The names of all of your Convex tables.
  */
-export type TableNames = "bookings" | "clusterPages" | "pillarPages" | "reviews" | "serviceAreas"
+export type TableNames = TableNamesInDataModel<DataModel>;
 
 /**
  * The type of a document stored in Convex.
+ *
+ * @typeParam TableName - A string literal type of the table name (like "users").
  */
-export type Doc<TableName extends TableNames> = TableName extends "bookings"
-  ? {
-      _id: GenericId<"bookings">
-      _creationTime: number
-      serviceSlug: string
-      serviceName: string
-      customerName: string
-      customerEmail: string
-      customerPhone: string
-      vehicleType?: string
-      scheduledDate: string
-      scheduledTime: string
-      address?: string
-      neighborhood?: string
-      notes?: string
-      status: string
-      createdAt: number
-    }
-  : TableName extends "clusterPages"
-    ? {
-        _id: GenericId<"clusterPages">
-        _creationTime: number
-        slug: string
-        pillarPageId: GenericId<"pillarPages">
-        title: string
-        metaDescription: string
-        content: string
-        keywords: string[]
-        relatedClusterIds?: GenericId<"clusterPages">[]
-      }
-    : TableName extends "pillarPages"
-      ? {
-          _id: GenericId<"pillarPages">
-          _creationTime: number
-          slug: string
-          serviceName: string
-          title: string
-          metaDescription: string
-          content: string
-          keywords: string[]
-          heroImage?: string
-          estimatedPrice?: string
-          serviceAreas: string[]
-        }
-      : TableName extends "reviews"
-        ? {
-            _id: GenericId<"reviews">
-            _creationTime: number
-            serviceSlug?: string
-            customerName: string
-            rating: number
-            comment: string
-            location?: string
-            verified: boolean
-            createdAt: number
-          }
-        : TableName extends "serviceAreas"
-          ? {
-              _id: GenericId<"serviceAreas">
-              _creationTime: number
-              name: string
-              slug: string
-              description: string
-              travelTime: string
-              zipCodes: string[]
-            }
-          : never
+export type Doc<TableName extends TableNames> = DocumentByName<
+  DataModel,
+  TableName
+>;
+
+/**
+ * An identifier for a document in Convex.
+ *
+ * Convex documents are uniquely identified by their `Id`, which is accessible
+ * on the `_id` field. To learn more, see [Document IDs](https://docs.convex.dev/using/document-ids).
+ *
+ * Documents can be loaded using `db.get(id)` in query and mutation functions.
+ *
+ * IDs are just strings at runtime, but this type can be used to distinguish them from other
+ * strings when type checking.
+ *
+ * @typeParam TableName - A string literal type of the table name (like "users").
+ */
+export type Id<TableName extends TableNames | SystemTableNames> =
+  GenericId<TableName>;
 
 /**
  * A type describing your Convex data model.
  *
- * This is used by Convex framework to generate type-safe helpers specific to
- * your app.
+ * This type includes information about what tables you have, the type of
+ * documents stored in those tables, and the indexes defined on them.
+ *
+ * This type is used to parameterize methods like `queryGeneric` and
+ * `mutationGeneric` to make them type-safe.
  */
-export type DataModel = {
-  bookings: Doc<"bookings">
-  clusterPages: Doc<"clusterPages">
-  pillarPages: Doc<"pillarPages">
-  reviews: Doc<"reviews">
-  serviceAreas: Doc<"serviceAreas">
-}
-
-export declare const dataModel: AnyDataModel
+export type DataModel = DataModelFromSchemaDefinition<typeof schema>;
