@@ -25,33 +25,87 @@ export const create = mutation({
 
 // Get all leads
 export const getAll = query({
-  args: {},
-  handler: async (ctx) => {
-    return await ctx.db.query("leads").order("desc").collect()
+  args: {
+    paginationOpts: v.optional(
+      v.object({
+        numItems: v.number(),
+        cursor: v.union(v.string(), v.null()),
+      }),
+    ),
+  },
+  handler: async (ctx, args) => {
+    // Check if user is authenticated
+    const identity = await ctx.auth.getUserIdentity()
+    if (!identity) {
+      throw new Error("Unauthorized: Authentication required to access leads")
+    }
+
+    // Optional: Add role-based authorization
+    // const userRole = identity.role
+    // if (userRole !== "admin" && userRole !== "manager") {
+    //   throw new Error("Forbidden: Insufficient permissions to access leads")
+    // }
+
+    // Return paginated results (default 50 items)
+    const numItems = args.paginationOpts?.numItems ?? 50
+    return await ctx.db
+      .query("leads")
+      .order("desc")
+      .paginate(args.paginationOpts || { numItems, cursor: null })
   },
 })
 
 // Get leads by service
 export const getByService = query({
-  args: { serviceSlug: v.string() },
+  args: {
+    serviceSlug: v.string(),
+    paginationOpts: v.optional(
+      v.object({
+        numItems: v.number(),
+        cursor: v.union(v.string(), v.null()),
+      }),
+    ),
+  },
   handler: async (ctx, args) => {
+    // Check authentication
+    const identity = await ctx.auth.getUserIdentity()
+    if (!identity) {
+      throw new Error("Unauthorized: Authentication required to access leads")
+    }
+
+    const numItems = args.paginationOpts?.numItems ?? 50
     return await ctx.db
       .query("leads")
       .withIndex("by_service", (q) => q.eq("serviceSlug", args.serviceSlug))
       .order("desc")
-      .collect()
+      .paginate(args.paginationOpts || { numItems, cursor: null })
   },
 })
 
 // Get leads by status
 export const getByStatus = query({
-  args: { status: v.string() },
+  args: {
+    status: v.string(),
+    paginationOpts: v.optional(
+      v.object({
+        numItems: v.number(),
+        cursor: v.union(v.string(), v.null()),
+      }),
+    ),
+  },
   handler: async (ctx, args) => {
+    // Check authentication
+    const identity = await ctx.auth.getUserIdentity()
+    if (!identity) {
+      throw new Error("Unauthorized: Authentication required to access leads")
+    }
+
+    const numItems = args.paginationOpts?.numItems ?? 50
     return await ctx.db
       .query("leads")
       .withIndex("by_status", (q) => q.eq("status", args.status))
       .order("desc")
-      .collect()
+      .paginate(args.paginationOpts || { numItems, cursor: null })
   },
 })
 
