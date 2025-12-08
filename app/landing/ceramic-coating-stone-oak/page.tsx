@@ -26,12 +26,11 @@ export default function CeramicCoatingStoneOakPage() {
   const beforeAfterImages = [
     {
       before: "/luxury-car-ceramic-coating-shine-professional-deta.jpg",
-      after: "/luxury-car-ceramic-coating-shine-professional-deta.jpg",
+      after: "/luxury-car-ceramic-coating-after-stone-oak.jpg",
       title: "BMW X5 Ceramic Coating",
       location: "Stone Oak",
     },
   ]
-
   const steps = [
     {
       title: "Free Valet Pickup",

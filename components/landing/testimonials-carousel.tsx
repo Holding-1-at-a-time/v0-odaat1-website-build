@@ -58,12 +58,11 @@ export function TestimonialsCarousel() {
 
         <div className="relative">
           <div className="rounded-2xl border-2 bg-card p-12 shadow-xl">
-            <div className="flex justify-center mb-6">
+            <div className="flex justify-center mb-6" role="img" aria-label={`${current.rating} out of 5 stars`}>
               {[...Array(current.rating)].map((_, i) => (
-                <Star key={i} className="h-6 w-6 fill-primary text-primary" />
+                <Star key={i} className="h-6 w-6 fill-primary text-primary" aria-hidden="true" />
               ))}
             </div>
-
             <blockquote className="text-center space-y-6">
               <p className="text-2xl font-medium text-balance italic">"{current.text}"</p>
               <footer className="space-y-1">
@@ -77,10 +76,9 @@ export function TestimonialsCarousel() {
 
           <div className="flex justify-center gap-4 mt-8">
             <Button variant="outline" size="icon" onClick={prevTestimonial} className="rounded-full bg-transparent">
+            <Button variant="outline" size="icon" onClick={prevTestimonial} className="rounded-full bg-transparent" aria-label="Previous testimonial">
               <ChevronLeft className="h-5 w-5" />
-            </Button>
-            <div className="flex items-center gap-2">
-              {testimonials.map((_, index) => (
+            </Button>              {testimonials.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setCurrentIndex(index)}
@@ -93,10 +91,9 @@ export function TestimonialsCarousel() {
             </div>
             <Button variant="outline" size="icon" onClick={nextTestimonial} className="rounded-full bg-transparent">
               <ChevronRight className="h-5 w-5" />
-            </Button>
-          </div>
-        </div>
-      </div>
+            <Button variant="outline" size="icon" onClick={nextTestimonial} className="rounded-full bg-transparent" aria-label="Next testimonial">
+              <ChevronRight className="h-5 w-5" />
+            </Button>      </div>
     </section>
   )
 }

@@ -93,7 +93,7 @@ export default function ChromePolishingLandingPage() {
           "Valet service available",
           "10% profits support Junior Achievement",
         ]}
-        imageUrl="/polished-chrome-car-trim-mirror-shine-profession.jpg"
+        imageUrl="/clean-shiny-car-wheels-and-tires-professional-deta.jpg"
       />
 
       <BenefitsGrid />

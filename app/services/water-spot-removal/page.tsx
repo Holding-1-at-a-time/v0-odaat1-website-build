@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { Phone, MapPin, Star, CheckCircle2 } from "lucide-react"
+import { Phone, MapPin, Star, CheckCircle2, Calendar } from "lucide-react"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { CTASection } from "@/components/cta-section"
 import { ServiceSchema } from "@/components/json-ld-schema"
@@ -69,7 +69,7 @@ export default function WaterSpotRemovalPage() {
                 <div className="flex flex-wrap gap-4">
                   <Button asChild size="lg" className="gap-2">
                     <Link href="/booking?service=water-spot-removal">
-                      <Phone className="h-5 w-5" />
+                      <Calendar className="h-5 w-5" />
                       Book Service
                     </Link>
                   </Button>

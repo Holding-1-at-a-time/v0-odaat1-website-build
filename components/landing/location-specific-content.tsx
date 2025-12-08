@@ -22,19 +22,19 @@ export function LocationSpecificContent({ neighborhood, distance, landmarks, ser
 
         <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
           <Card className="p-6 text-center">
-            <MapPin className="w-12 h-12 text-primary mx-auto mb-4" />
+            <MapPin className="w-12 h-12 text-primary mx-auto mb-4" aria-hidden="true" />
             <h3 className="font-semibold text-lg mb-2">Your Neighborhood</h3>
             <p className="text-muted-foreground">{neighborhood}</p>
           </Card>
 
           <Card className="p-6 text-center">
-            <Clock className="w-12 h-12 text-primary mx-auto mb-4" />
+            <Clock className="w-12 h-12 text-primary mx-auto mb-4" aria-hidden="true" />
             <h3 className="font-semibold text-lg mb-2">Travel Time</h3>
             <p className="text-muted-foreground">{distance} from our location</p>
           </Card>
 
           <Card className="p-6 text-center">
-            <Navigation className="w-12 h-12 text-primary mx-auto mb-4" />
+            <Navigation className="w-12 h-12 text-primary mx-auto mb-4" aria-hidden="true" />
             <h3 className="font-semibold text-lg mb-2">Free Valet</h3>
             <p className="text-muted-foreground">We come to you</p>
           </Card>

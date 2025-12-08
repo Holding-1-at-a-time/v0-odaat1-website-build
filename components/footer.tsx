@@ -132,6 +132,14 @@ export function Footer() {
             <p className="text-center text-sm text-muted-foreground">
               &copy; {new Date().getFullYear()} One Detail At A Time LLC. All rights reserved.
             </p>
+            {/* TODO: Add social media links before production launch
+                See COMPREHENSIVE_REVIEW.md Pre-Launch Checklist
+                Example:
+                <div className="flex gap-4">
+                  <a href="https://facebook.com/YOUR_PAGE" aria-label="Facebook">FB</a>
+                  <a href="https://instagram.com/YOUR_PAGE" aria-label="Instagram">IG</a>
+                </div>
+            */}
             <p className="text-center text-sm text-muted-foreground">
               IDA Certified | Serving San Antonio since {BUSINESS_INFO.established}
             </p>

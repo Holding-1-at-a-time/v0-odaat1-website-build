@@ -69,7 +69,7 @@ export default function PetHairRemovalPage() {
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-4">
-                  <Button asChild size="lg" className="gap-2">
+                  <Button asChild size="lg">
                     <Link href="/booking?service=pet-hair-removal">
                       <Phone className="h-5 w-5" />
                       Book Now

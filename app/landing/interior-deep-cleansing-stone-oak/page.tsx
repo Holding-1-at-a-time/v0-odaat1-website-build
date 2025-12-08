@@ -7,6 +7,18 @@ import { TrustBadges } from "@/components/landing/trust-badges"
 import { StickyCTA } from "@/components/landing/sticky-cta"
 import type { Metadata } from "next"
 
+interface LocationContentProps {
+  neighborhood: string;
+  landmarksServed: string[];
+  averageResponseTime: string;
+  popularServices: string[
+  // Add the landmarksServed property here
+}
+
+interface ExtendedLocationContentProps extends LocationContentProps {
+  landmarksServed: string[];
+}
+
 export const metadata: Metadata = {
   title: "Interior Deep Cleaning Stone Oak | Professional Detailing",
   description:
@@ -50,7 +62,7 @@ export default function InteriorDeepCleansingStoneOakPage() {
       <HeroWithForm
         serviceName="Interior Deep Cleansing"
         serviceSlug="interior-deep-cleansing"
-        headline="Interior Deep Cleaning Stone Oak"
+        headline="Interior Deep Cleansing Stone Oak"
         subheadline="Professional interior detailing with steam cleaning, stain removal, and odor elimination. Valet service to your Stone Oak home."
         benefits={[
           "Valet service throughout Stone Oak",

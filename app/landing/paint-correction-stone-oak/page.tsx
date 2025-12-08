@@ -25,13 +25,12 @@ export const metadata: Metadata = {
 export default function PaintCorrectionStoneOakPage() {
   const beforeAfterImages = [
     {
-      before: "/car-paint-correction-before-after-swirl-removal.jpg",
-      after: "/car-paint-correction-before-after-swirl-removal.jpg",
+      before: "/car-paint-correction-before-swirl-removal.jpg",
+      after: "/car-paint-correction-after-swirl-removal.jpg",
       title: "Multi-Stage Paint Correction",
       location: "Stone Oak",
     },
   ]
-
   const steps = [
     {
       title: "Free Valet Pickup",

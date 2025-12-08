@@ -25,43 +25,85 @@ export const metadata: Metadata = {
 export default function AutoDetailingMedicalCenterPage() {
   const beforeAfterImages = [
     {
-      before: "/professional-auto-detailing-exterior-wash-san-anto.jpg",
-      after: "/professional-auto-detailing-exterior-wash-san-anto.jpg",
+      before: "/auto-detailing-before-medical-center.jpg",
+      after: "/auto-detailing-after-medical-center.jpg",
       title: "Complete Auto Detail",
       location: "Medical Center",
     },
   ]
-
   const steps = [
     {
+      step: 1,
       title: "Free Valet Pickup",
       description: "We pick up from your Medical Center workplace or home",
-      duration: "15 mins",
     },
     {
+      step: 2,
       title: "Exterior Hand Wash",
       description: "Thorough hand wash with pH-balanced soap",
-      duration: "45 mins",
     },
     {
+      step: 3,
       title: "Interior Deep Clean",
       description: "Vacuum, steam clean, condition all surfaces",
-      duration: "2-3 hours",
     },
     {
+      step: 4,
       title: "Detail & Polish",
       description: "Windows, trim, wheels, and paint protection",
-      duration: "1-2 hours",
     },
     {
+      step: 5,
       title: "Final Inspection",
       description: "Quality check and touch-ups",
-      duration: "30 mins",
     },
     {
+      step: 6,
       title: "Free Valet Return",
       description: "Vehicle delivered back to Medical Center",
-      duration: "15 mins",
+    },
+  ]
+
+  const faqs = [
+    {
+      question: "Do you provide valet service to Medical Center hospitals?",
+      answer:
+        "Yes! We offer complimentary valet pickup and delivery to all Medical Center locations including UTHSCSA, Methodist Hospital, University Hospital, and UT Health. Perfect for busy healthcare professionals.",
+    },
+    {
+      question: "How long does auto detailing take?",
+      answer:
+        "A complete auto detail typically takes 4-6 hours. We work around your schedule and can have your vehicle ready when you get off shift.",
+    },
+    {
+      question: "What makes your service ideal for Medical Center professionals?",
+      answer:
+        "Our valet service eliminates the hassle of driving to a detail shop. We come to your workplace, home, or any Medical Center location. We're also flexible with timing to accommodate shift work.",
+    },
+    {
+      question: "How much is the deposit to book?",
+      answer:
+        "We require a 20% deposit to secure your appointment. This reserves your time slot and ensures our team is scheduled properly. The remaining 80% is due when service is completed.",
+    },
+    {
+      question: "Do you detail luxury vehicles?",
+      answer:
+        "Absolutely! We regularly service BMW, Mercedes, Lexus, Audi, and other luxury vehicles. Our IDA-certified team has the expertise to handle high-end vehicles safely.",
+    },
+    {
+      question: "Can you remove medical equipment smells?",
+      answer:
+        "Yes, our interior deep cleaning includes odor elimination treatments that can remove various odors including those from medical environments, food, pets, and more.",
+    },
+    {
+      question: "Do you support any charities?",
+      answer:
+        "Yes, 10% of all profits go to Junior Achievement of South Texas, helping local children learn financial literacy and business skills. Your service makes a difference in the community.",
+    },
+    {
+      question: "Are you certified professionals?",
+      answer:
+        "Yes, we are IDA (International Detailing Association) certified with over 10 years of professional experience. Your vehicle is in expert hands.",
     },
   ]
 
@@ -71,11 +113,18 @@ export default function AutoDetailingMedicalCenterPage() {
       <StickyCTA />
 
       <HeroWithForm
-        title="Auto Detailing for Medical Center Professionals"
-        subtitle="Complete interior and exterior detailing with free valet service. Perfect for busy healthcare professionals. IDA certified, 10% to charity."
         serviceName="Auto Detailing"
         serviceSlug="auto-detailing"
-        backgroundImage="/professional-auto-detailing-exterior-wash-san-anto.jpg"
+        headline="Auto Detailing for Medical Center Professionals"
+        subheadline="Complete interior and exterior detailing with free valet service. Perfect for busy healthcare professionals. IDA certified, 10% to charity."
+        benefits={[
+          "Complete interior and exterior detailing service",
+          "IDA certified professionals with 10+ years experience",
+          "Valet service - we come to your Medical Center location",
+          "Perfect for busy healthcare professionals",
+          "10% of profits support Junior Achievement of South Texas",
+        ]}
+        imageUrl="/professional-auto-detailing-exterior-wash-san-anto.jpg"
       />
 
       <TrustBadges />
@@ -100,19 +149,15 @@ export default function AutoDetailingMedicalCenterPage() {
 
       <ServiceCalculator serviceName="Auto Detailing" basePrice={200} />
 
-      <ProcessTimeline
-        title="Our Medical Center Auto Detailing Process"
-        subtitle="Convenient service for busy professionals"
-        steps={steps}
-      />
+      <ProcessTimeline steps={steps} />
 
       <CharityMission />
 
       <TestimonialsCarousel />
 
-      <FAQSection serviceName="Auto Detailing" />
+      <FAQSection faqs={faqs} />
 
-      <DepositCTA serviceName="Auto Detailing" />
+      <DepositCTA />
     </>
   )
 }

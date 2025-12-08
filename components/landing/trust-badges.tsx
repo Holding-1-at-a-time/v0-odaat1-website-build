@@ -25,7 +25,7 @@ export function TrustBadges() {
     },
     {
       icon: Clock,
-      title: "10+ Years Experience",
+      title: "6+ Years Experience",
       description: "Serving San Antonio Since 2019",
     },
     {

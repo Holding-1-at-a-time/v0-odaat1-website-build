@@ -29,10 +29,9 @@ export function ProcessTimeline({ steps }: ProcessTimelineProps) {
                 <h3 className="mb-3 text-xl font-bold">{step.title}</h3>
                 <p className="text-muted-foreground">{step.description}</p>
               </div>
-              {index < steps.length - 1 && (
+              {index < steps.length - 1 && (index + 1) % 3 !== 0 && (
                 <div className="hidden lg:block absolute top-1/2 -right-4 w-8 h-0.5 bg-primary/30 z-0" />
-              )}
-            </div>
+              )}            </div>
           ))}
         </div>
       </div>

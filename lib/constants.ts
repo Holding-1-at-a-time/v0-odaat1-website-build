@@ -1,6 +1,6 @@
 export const BUSINESS_INFO = {
   name: "One Detail At A Time LLC",
-  tagline: "Professional Auto Detailing San Antonio",
+  tagline: "Professional and Private Auto Detailing in San Antonio, Texas",
   address: "11692 Bricken Circle, San Antonio, TX 78233",
   phone: "(726) 207-1007",
   email: "rromerojr1@gmail.com",
@@ -8,7 +8,7 @@ export const BUSINESS_INFO = {
   established: 2019,
   serviceRadius: "25 miles",
   certifications: ["IDA Certified"],
-  reviewCount: 28,
+  reviewCount: 47,
   averageRating: 5.0,
   hours: {
     monday: "Closed",
@@ -45,19 +45,19 @@ export const SERVICES = [
     slug: "ceramic-coating",
     name: "Ceramic Coating",
     shortDescription: "Long-lasting paint protection",
-    price: "Starting at $600",
+    price: "Starting at $1200",
   },
   {
     slug: "paint-correction",
     name: "Paint Correction",
     shortDescription: "Remove swirls, scratches, and oxidation",
-    price: "Starting at $350",
+    price: "Starting at $647",
   },
   {
     slug: "interior-deep-cleansing",
     name: "Interior Deep Cleansing",
     shortDescription: "Deep cleaning for upholstery and surfaces",
-    price: "Starting at $120",
+    price: "Starting at $347",
   },
   {
     slug: "exterior-hand-wash",
@@ -75,19 +75,19 @@ export const SERVICES = [
     slug: "engine-detailing",
     name: "Engine Detailing",
     shortDescription: "Professional engine bay cleaning",
-    price: "Starting at $100",
+    price: "Starting at $124",
   },
   {
     slug: "wheel-tire-detailing",
     name: "Wheel & Tire Detailing",
     shortDescription: "Deep cleaning and protection for wheels and tires",
-    price: "Starting at $60",
+    price: "Starting at $45",
   },
   {
     slug: "scratch-removal",
     name: "Scratch Removal",
     shortDescription: "Professional scratch repair and touch-up",
-    price: "Starting at $150",
+    price: "Starting at $399",
   },
   {
     slug: "odor-elimination",
@@ -111,7 +111,7 @@ export const SERVICES = [
     slug: "chrome-polishing",
     name: "Chrome Polishing",
     shortDescription: "Restore shine to chrome and metal surfaces",
-    price: "Starting at $80",
+    price: "Starting at $180",
   },
   {
     slug: "pet-hair-removal",
@@ -123,6 +123,6 @@ export const SERVICES = [
     slug: "water-spot-removal",
     name: "Water Spot Removal",
     shortDescription: "Remove hard water stains and mineral deposits",
-    price: "Starting at $95",
+    price: "Starting at $349",
   },
 ] as const

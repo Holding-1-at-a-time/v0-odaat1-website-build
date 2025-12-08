@@ -86,6 +86,7 @@ export function ServiceCalculator({ serviceName, basePrice }: ServiceCalculatorP
                   <button
                     key={addon.id}
                     onClick={() => toggleAddOn(addon.id)}
+                    aria-pressed={addOns.includes(addon.id)}
                     className={`flex items-center justify-between p-4 border-2 rounded-lg transition-colors text-left ${
                       addOns.includes(addon.id) ? "border-primary bg-primary/5" : "border-muted hover:border-primary/50"
                     }`}
@@ -93,11 +94,8 @@ export function ServiceCalculator({ serviceName, basePrice }: ServiceCalculatorP
                     <div>
                       <p className="font-medium">{addon.name}</p>
                       <p className="text-sm text-muted-foreground">+${addon.price}</p>
-                    </div>
-                    {addOns.includes(addon.id) && <Check className="w-5 h-5 text-primary" />}
-                  </button>
-                ))}
-              </div>
+                      <span>${addon.price.toFixed(2)}</span>                    {addOns.includes(addon.id) && <Check className="w-5 h-5 text-primary" />}
+                  </button>                ))}              </div>
             </div>
 
             {/* Price Breakdown */}

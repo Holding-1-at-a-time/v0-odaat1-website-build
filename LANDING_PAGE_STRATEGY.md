@@ -302,19 +302,7 @@ This document outlines the complete strategy for creating a full suite of high-c
 - Blog posts (when created)
 - About page
 - Reviews page
-
 **Example for Ceramic Coating Landing Page:**
-\`\`\`
-Ceramic Coating Landing
-├── → /services/ceramic-coating (pillar page)
-├── → /services/paint-correction (related service)
-├── → /landing/auto-detailing (package deal)
-├── → /landing/ceramic-coating/stone-oak (neighborhood)
-├── → /about (company info)
-├── → /reviews (social proof)
-└── → /booking (conversion)
-\`\`\`
-
 ### B. Anchor Text Strategy
 
 **Internal Links:**
@@ -706,7 +694,9 @@ Ceramic Coating Landing
 
 ### SEO Risks
 - **Issue:** Duplicate content penalties
-- **Unique content for each page, canonical tags
+### SEO Risks
+- **Issue:** Duplicate content penalties
+- **Mitigation:** Unique content for each page, canonical tags
 
 - **Issue:** Keyword cannibalization
 - **Mitigation:** Clear keyword mapping, internal linking strategy

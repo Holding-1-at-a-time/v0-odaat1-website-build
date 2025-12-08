@@ -25,9 +25,8 @@ export const metadata: Metadata = {
 export default function CeramicCoatingAlamoHeightsPage() {
   const beforeAfterImages = [
     {
-      before: "/luxury-car-ceramic-coating-shine-professional-deta.jpg",
-      after: "/luxury-car-ceramic-coating-shine-professional-deta.jpg",
-      title: "Mercedes S-Class Ceramic Coating",
+      before: "/before-ceramic-coating-alamo-heights.jpg",
+      after: "/after-ceramic-coating-alamo-heights.jpg",      title: "Mercedes S-Class Ceramic Coating",
       location: "Alamo Heights",
     },
   ]

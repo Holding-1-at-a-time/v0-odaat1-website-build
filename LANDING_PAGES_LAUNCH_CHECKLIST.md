@@ -176,10 +176,11 @@ git push origin main
 ## Troubleshooting Common Issues
 
 ### Forms Not Submitting
-1. Check Convex is running: `npx convex dev`
+1. Check Convex Cloud dashboard logs (view function logs and errors)
 2. Verify `NEXT_PUBLIC_CONVEX_URL` environment variable
-3. Check browser console for errors
-4. Test Convex mutations manually in dashboard
+3. Check browser DevTools Network tab for failed requests
+4. Review Convex error logs and Vercel build logs
+5. Test Convex mutations manually in dashboard
 
 ### Images Not Loading
 1. Verify Blob storage token is correct
