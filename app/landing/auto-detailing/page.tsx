@@ -5,6 +5,10 @@ import { CharityMission } from "@/components/landing/charity-mission"
 import { TestimonialsCarousel } from "@/components/landing/testimonials-carousel"
 import { FAQSection } from "@/components/landing/faq-section"
 import { DepositCTA } from "@/components/landing/deposit-cta"
+import { BeforeAfterGallery } from "@/components/landing/before-after-gallery"
+import { TrustBadges } from "@/components/landing/trust-badges"
+import { ServiceCalculator } from "@/components/landing/service-calculator"
+import { StickyCTA } from "@/components/landing/sticky-cta"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -102,9 +106,29 @@ const faqs = [
   },
 ]
 
+const pricingTiers = [
+  {
+    name: "Basic Detail",
+    basePrice: 150,
+    features: ["Exterior wash & wax", "Interior vacuum", "Window cleaning", "Tire shine"],
+  },
+  {
+    name: "Complete Detail",
+    basePrice: 300,
+    features: ["Deep interior cleaning", "Paint polish", "Leather conditioning", "Engine bay"],
+  },
+  {
+    name: "Premium Detail",
+    basePrice: 500,
+    features: ["Everything in Complete", "Clay bar treatment", "Headlight restoration", "Premium sealant"],
+  },
+]
+
 export default function AutoDetailingLandingPage() {
   return (
     <main className="min-h-screen">
+      <StickyCTA phoneNumber="(726) 207-1007" ctaText="Book Now" ctaLink="#hero-form" />
+
       <HeroWithForm
         serviceName="Auto Detailing"
         serviceSlug="auto-detailing"
@@ -120,7 +144,18 @@ export default function AutoDetailingLandingPage() {
         imageUrl="/professional-auto-detailing-exterior-wash-san-anto.jpg"
       />
 
+      <TrustBadges />
+
       <BenefitsGrid />
+
+      <BeforeAfterGallery
+        beforeImage="/dirty-car-interior-and-exterior-before-detailing.jpg"
+        afterImage="/professional-auto-detailing-exterior-wash-san-anto.jpg"
+        title="Complete Transformation"
+        description="See how our complete detailing service restores your vehicle"
+      />
+
+      <ServiceCalculator serviceName="Auto Detailing" pricingTiers={pricingTiers} depositPercentage={20} />
 
       <ProcessTimeline steps={processSteps} />
 

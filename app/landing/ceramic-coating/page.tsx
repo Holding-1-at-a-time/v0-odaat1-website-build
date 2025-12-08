@@ -5,6 +5,10 @@ import { CharityMission } from "@/components/landing/charity-mission"
 import { TestimonialsCarousel } from "@/components/landing/testimonials-carousel"
 import { FAQSection } from "@/components/landing/faq-section"
 import { DepositCTA } from "@/components/landing/deposit-cta"
+import { BeforeAfterGallery } from "@/components/landing/before-after-gallery"
+import { TrustBadges } from "@/components/landing/trust-badges"
+import { ServiceCalculator } from "@/components/landing/service-calculator"
+import { StickyCTA } from "@/components/landing/sticky-cta"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -101,9 +105,25 @@ const faqs = [
   },
 ]
 
+const pricingTiers = [
+  { name: "Standard", basePrice: 600, features: ["2-year warranty", "Single layer", "Basic hydrophobic effect"] },
+  {
+    name: "Premium",
+    basePrice: 1200,
+    features: ["3-year warranty", "2 layers", "Enhanced gloss", "Water spot resistance"],
+  },
+  {
+    name: "Elite",
+    basePrice: 1800,
+    features: ["5-year warranty", "3 layers", "Maximum protection", "Self-healing properties"],
+  },
+]
+
 export default function CeramicCoatingLandingPage() {
   return (
     <main className="min-h-screen">
+      <StickyCTA phoneNumber="(726) 207-1007" ctaText="Get Free Quote" ctaLink="#hero-form" />
+
       <HeroWithForm
         serviceName="Ceramic Coating"
         serviceSlug="ceramic-coating"
@@ -119,7 +139,18 @@ export default function CeramicCoatingLandingPage() {
         imageUrl="/luxury-car-ceramic-coating-shine-professional-deta.jpg"
       />
 
+      <TrustBadges />
+
       <BenefitsGrid />
+
+      <BeforeAfterGallery
+        beforeImage="/car-paint-before-ceramic-coating-oxidized-dull.jpg"
+        afterImage="/luxury-car-ceramic-coating-shine-professional-deta.jpg"
+        title="See the Transformation"
+        description="Our ceramic coating delivers stunning results that last for years"
+      />
+
+      <ServiceCalculator serviceName="Ceramic Coating" pricingTiers={pricingTiers} depositPercentage={20} />
 
       <ProcessTimeline steps={processSteps} />
 

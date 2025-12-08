@@ -52,6 +52,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
+  const landingPages: MetadataRoute.Sitemap = SERVICES.map((service) => ({
+    url: `${baseUrl}/landing/${service.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.95, // High priority for conversion pages
+  }))
+
+  const neighborhoodLandingPages: MetadataRoute.Sitemap = [
+    // Ceramic Coating neighborhood pages
+    { service: "ceramic-coating", neighborhood: "stone-oak" },
+    { service: "ceramic-coating", neighborhood: "alamo-heights" },
+    { service: "ceramic-coating", neighborhood: "downtown" },
+    // Paint Correction neighborhood pages
+    { service: "paint-correction", neighborhood: "stone-oak" },
+    { service: "paint-correction", neighborhood: "alamo-heights" },
+    // Auto Detailing neighborhood pages
+    { service: "auto-detailing", neighborhood: "medical-center" },
+    { service: "auto-detailing", neighborhood: "northwest-side" },
+    // Interior Deep Cleansing neighborhood pages
+    { service: "interior-deep-cleansing", neighborhood: "stone-oak" },
+  ].map((page) => ({
+    url: `${baseUrl}/landing/${page.service}-${page.neighborhood}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.9, // High priority for hyper-local targeting
+  }))
+
   // Auto detailing cluster pages
   const autoDetailingClusters: MetadataRoute.Sitemap = ["paint-protection", "benefits", "booking"].map((slug) => ({
     url: `${baseUrl}/services/auto-detailing/${slug}`,
@@ -79,6 +106,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPages,
     ...servicePillarPages,
+    ...landingPages,
+    ...neighborhoodLandingPages,
     ...autoDetailingClusters,
     ...ceramicCoatingClusters,
     ...paintCorrectionClusters,

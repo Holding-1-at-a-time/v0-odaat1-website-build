@@ -5,6 +5,10 @@ import { CharityMission } from "@/components/landing/charity-mission"
 import { TestimonialsCarousel } from "@/components/landing/testimonials-carousel"
 import { FAQSection } from "@/components/landing/faq-section"
 import { DepositCTA } from "@/components/landing/deposit-cta"
+import { BeforeAfterGallery } from "@/components/landing/before-after-gallery"
+import { TrustBadges } from "@/components/landing/trust-badges"
+import { ServiceCalculator } from "@/components/landing/service-calculator"
+import { StickyCTA } from "@/components/landing/sticky-cta"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -101,9 +105,21 @@ const faqs = [
   },
 ]
 
+const pricingTiers = [
+  { name: "Single Stage", basePrice: 400, features: ["Remove light swirls", "One-step polish", "Sealant application"] },
+  { name: "Two Stage", basePrice: 700, features: ["Remove moderate defects", "Compound & polish", "Premium sealant"] },
+  {
+    name: "Multi-Stage",
+    basePrice: 1200,
+    features: ["Remove heavy defects", "3+ stage correction", "Ceramic coating ready"],
+  },
+]
+
 export default function PaintCorrectionLandingPage() {
   return (
     <main className="min-h-screen">
+      <StickyCTA phoneNumber="(726) 207-1007" ctaText="Get Free Quote" ctaLink="#hero-form" />
+
       <HeroWithForm
         serviceName="Paint Correction"
         serviceSlug="paint-correction"
@@ -119,7 +135,18 @@ export default function PaintCorrectionLandingPage() {
         imageUrl="/car-paint-correction-before-after-swirl-removal.jpg"
       />
 
+      <TrustBadges />
+
       <BenefitsGrid />
+
+      <BeforeAfterGallery
+        beforeImage="/car-paint-with-swirls-scratches-defects-before-cor.jpg"
+        afterImage="/car-paint-correction-before-after-swirl-removal.jpg"
+        title="Remove Swirls & Scratches"
+        description="Our multi-stage correction process delivers mirror-like perfection"
+      />
+
+      <ServiceCalculator serviceName="Paint Correction" pricingTiers={pricingTiers} depositPercentage={20} />
 
       <ProcessTimeline steps={processSteps} />
 
