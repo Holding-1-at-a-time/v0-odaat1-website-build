@@ -11,7 +11,7 @@ import { LocationSpecificContent } from "@/components/landing/location-specific-
 import { FAQSection } from "@/components/landing/faq-section"
 import { DepositCTA } from "@/components/landing/deposit-cta"
 import { StickyCTA } from "@/components/landing/sticky-cta"
-import { JsonLdSchema } from "@/components/json-ld-schema"
+import { ServiceSchema } from "@/components/json-ld-schema"
 
 export const metadata: Metadata = {
   title: "Auto Detailing Medical Center | Professional Car Detailing San Antonio",
@@ -109,7 +109,12 @@ export default function AutoDetailingMedicalCenterPage() {
 
   return (
     <>
-      <JsonLdSchema type="service" />
+      <ServiceSchema
+        serviceName="Auto Detailing"
+        serviceSlug="auto-detailing"
+        description="Complete auto detailing in Medical Center, San Antonio. Interior & exterior cleaning with free valet service."
+        price="200"
+      />
       <StickyCTA />
 
       <HeroWithForm

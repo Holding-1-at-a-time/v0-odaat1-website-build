@@ -25,33 +25,103 @@ export const create = mutation({
 
 // Get all leads
 export const getAll = query({
-  args: {},
-  handler: async (ctx) => {
-    return await ctx.db.query("leads").order("desc").collect()
+  args: {
+    // Add pagination support
+    paginationOpts: v.optional(
+      v.object({
+        numItems: v.number(),
+        cursor: v.union(v.string(), v.null()),
+      }),
+    ),
+  },
+  handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity()
+    if (!identity) {
+      throw new Error("Unauthorized: You must be logged in to view leads")
+    }
+
+    // TODO: Add role-based authorization when user roles are implemented
+    // const userRole = await getUserRole(ctx, identity.subject)
+    // if (userRole !== "admin" && userRole !== "manager") {
+    //   throw new Error("Forbidden: Insufficient permissions to view all leads")
+    // }
+
+    if (args.paginationOpts) {
+      return await ctx.db.query("leads").order("desc").paginate(args.paginationOpts)
+    }
+
+    // Return limited results by default (last 50 leads)
+    return await ctx.db.query("leads").order("desc").take(50)
   },
 })
 
 // Get leads by service
 export const getByService = query({
-  args: { serviceSlug: v.string() },
+  args: {
+    serviceSlug: v.string(),
+    // Add pagination support
+    paginationOpts: v.optional(
+      v.object({
+        numItems: v.number(),
+        cursor: v.union(v.string(), v.null()),
+      }),
+    ),
+  },
   handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity()
+    if (!identity) {
+      throw new Error("Unauthorized: You must be logged in to view leads")
+    }
+
+    if (args.paginationOpts) {
+      return await ctx.db
+        .query("leads")
+        .withIndex("by_service", (q) => q.eq("serviceSlug", args.serviceSlug))
+        .order("desc")
+        .paginate(args.paginationOpts)
+    }
+
+    // Return limited results by default (last 50 leads)
     return await ctx.db
       .query("leads")
       .withIndex("by_service", (q) => q.eq("serviceSlug", args.serviceSlug))
       .order("desc")
-      .collect()
+      .take(50)
   },
 })
 
 // Get leads by status
 export const getByStatus = query({
-  args: { status: v.string() },
+  args: {
+    status: v.string(),
+    // Add pagination support
+    paginationOpts: v.optional(
+      v.object({
+        numItems: v.number(),
+        cursor: v.union(v.string(), v.null()),
+      }),
+    ),
+  },
   handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity()
+    if (!identity) {
+      throw new Error("Unauthorized: You must be logged in to view leads")
+    }
+
+    if (args.paginationOpts) {
+      return await ctx.db
+        .query("leads")
+        .withIndex("by_status", (q) => q.eq("status", args.status))
+        .order("desc")
+        .paginate(args.paginationOpts)
+    }
+
+    // Return limited results by default (last 50 leads)
     return await ctx.db
       .query("leads")
       .withIndex("by_status", (q) => q.eq("status", args.status))
       .order("desc")
-      .collect()
+      .take(50)
   },
 })
 
