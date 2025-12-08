@@ -8,14 +8,14 @@ import { BUSINESS_INFO } from "@/lib/constants"
 export const metadata: Metadata = {
   title: "Customer Reviews - Auto Detailing San Antonio | One Detail At A Time",
   description:
-    "28+ five-star reviews from satisfied customers in San Antonio. Read real testimonials from Stone Oak, Alamo Heights, and all San Antonio neighborhoods.",
+    "47+ five-star reviews from satisfied customers in San Antonio. Read real testimonials from Stone Oak, Alamo Heights, and all San Antonio neighborhoods.",
   alternates: {
     canonical: "https://odaat1.com/reviews",
   },
   openGraph: {
     title: "Customer Reviews - San Antonio Auto Detailing",
     description:
-      "28+ five-star reviews. See why San Antonio trusts One Detail At A Time for professional auto detailing.",
+      "47+ five-star reviews. See why San Antonio trusts One Detail At A Time for professional auto detailing.",
     url: "https://odaat1.com/reviews",
   },
 }
@@ -32,8 +32,8 @@ export default function ReviewsPage() {
             name: BUSINESS_INFO.name,
             aggregateRating: {
               "@type": "AggregateRating",
-              ratingValue: "5.0",
-              reviewCount: "28",
+              ratingValue: "4.9",
+              reviewCount: "47",
               bestRating: "5",
               worstRating: "5",
             },
@@ -62,7 +62,7 @@ export default function ReviewsPage() {
                 <Star key={star} className="w-6 h-6 text-primary fill-primary" />
               ))}
             </div>
-            <span className="text-2xl font-bold">5.0</span>
+            <span className="text-2xl font-bold">4.9</span>
             <span className="text-muted-foreground">out of 5</span>
           </div>
         </div>
@@ -88,7 +88,7 @@ export default function ReviewsPage() {
               <ul className="space-y-2 text-sm">
                 <li className="flex items-center gap-2">
                   <Star className="w-4 h-4 text-primary fill-primary" />
-                  28+ Five-Star Reviews
+                  47+ Five-Star Reviews
                 </li>
                 <li className="flex items-center gap-2">
                   <Star className="w-4 h-4 text-primary fill-primary" />

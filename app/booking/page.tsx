@@ -35,10 +35,10 @@ export default function BookingPage() {
               telephone: BUSINESS_INFO.phone,
               address: {
                 "@type": "PostalAddress",
-                streetAddress: BUSINESS_INFO.address.street,
-                addressLocality: BUSINESS_INFO.address.city,
-                addressRegion: BUSINESS_INFO.address.state,
-                postalCode: BUSINESS_INFO.address.zip,
+                streetAddress: "11692 Bricken Circle",
+                addressLocality: "San Antonio",
+                addressRegion: "TX",
+                postalCode: "78233",
               },
             },
             areaServed: {
@@ -94,9 +94,8 @@ export default function BookingPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold mb-1">Business Hours</h3>
-                  <p className="text-muted-foreground">Monday - Friday: 8:00 AM - 6:00 PM</p>
-                  <p className="text-muted-foreground">Saturday: 9:00 AM - 3:00 PM</p>
-                  <p className="text-muted-foreground">Sunday: Closed</p>
+                  <p className="text-muted-foreground">Monday: Closed</p>
+                  <p className="text-muted-foreground">Tuesday - Sunday: 7:00 AM - 10:00 PM</p>
                 </div>
               </div>
 

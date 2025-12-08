@@ -1,6 +1,6 @@
 export const BUSINESS_INFO = {
   name: "One Detail At A Time LLC",
-  tagline: "Professional Auto Detailing San Antonio",
+  tagline: "Professional and Private Auto Detailing in San Antonio, Texas",
   address: "11692 Bricken Circle, San Antonio, TX 78233",
   phone: "(726) 207-1007",
   email: "rromerojr1@gmail.com",
@@ -8,8 +8,17 @@ export const BUSINESS_INFO = {
   established: 2019,
   serviceRadius: "25 miles",
   certifications: ["IDA Certified"],
-  reviewCount: 28,
+  reviewCount: 47,
   averageRating: 5.0,
+  hours: {
+    monday: "Closed",
+    tuesday: "7:00 AM - 10:00 PM",
+    wednesday: "7:00 AM - 10:00 PM",
+    thursday: "7:00 AM - 10:00 PM",
+    friday: "7:00 AM - 10:00 PM",
+    saturday: "7:00 AM - 10:00 PM",
+    sunday: "7:00 AM - 10:00 PM",
+  },
 } as const
 
 export const SERVICE_AREAS = [
@@ -36,19 +45,19 @@ export const SERVICES = [
     slug: "ceramic-coating",
     name: "Ceramic Coating",
     shortDescription: "Long-lasting paint protection",
-    price: "Starting at $600",
+    price: "Starting at $1200",
   },
   {
     slug: "paint-correction",
     name: "Paint Correction",
     shortDescription: "Remove swirls, scratches, and oxidation",
-    price: "Starting at $350",
+    price: "Starting at $647",
   },
   {
     slug: "interior-deep-cleansing",
     name: "Interior Deep Cleansing",
     shortDescription: "Deep cleaning for upholstery and surfaces",
-    price: "Starting at $120",
+    price: "Starting at $347",
   },
   {
     slug: "exterior-hand-wash",
@@ -66,6 +75,54 @@ export const SERVICES = [
     slug: "engine-detailing",
     name: "Engine Detailing",
     shortDescription: "Professional engine bay cleaning",
+    price: "Starting at $124",
+  },
+  {
+    slug: "wheel-tire-detailing",
+    name: "Wheel & Tire Detailing",
+    shortDescription: "Deep cleaning and protection for wheels and tires",
+    price: "Starting at $45",
+  },
+  {
+    slug: "scratch-removal",
+    name: "Scratch Removal",
+    shortDescription: "Professional scratch repair and touch-up",
+    price: "Starting at $399",
+  },
+  {
+    slug: "odor-elimination",
+    name: "Odor Elimination",
+    shortDescription: "Complete odor removal and sanitization",
+    price: "Starting at $90",
+  },
+  {
+    slug: "leather-conditioning",
+    name: "Leather Conditioning",
+    shortDescription: "Professional leather care and restoration",
     price: "Starting at $100",
+  },
+  {
+    slug: "glass-treatment",
+    name: "Glass Treatment",
+    shortDescription: "Hydrophobic rain-repellent glass coating",
+    price: "Starting at $70",
+  },
+  {
+    slug: "chrome-polishing",
+    name: "Chrome Polishing",
+    shortDescription: "Restore shine to chrome and metal surfaces",
+    price: "Starting at $180",
+  },
+  {
+    slug: "pet-hair-removal",
+    name: "Pet Hair Removal",
+    shortDescription: "Complete pet hair extraction and cleaning",
+    price: "Starting at $110",
+  },
+  {
+    slug: "water-spot-removal",
+    name: "Water Spot Removal",
+    shortDescription: "Remove hard water stains and mineral deposits",
+    price: "Starting at $349",
   },
 ] as const
