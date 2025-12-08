@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -32,6 +31,7 @@ export function HeroWithForm({
   imageUrl,
 }: HeroWithFormProps) {
   const router = useRouter()
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -39,27 +39,27 @@ export function HeroWithForm({
     vehicleType: "",
     message: "",
   })
-  const [submitted, setSubmitted] = useState(false)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+
   const [privacyConsent, setPrivacyConsent] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const createLead = useMutation(api.leads.create)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-
-    if (isSubmitting) return
+    setError(null)
 
     if (!privacyConsent) {
-      setError("Please agree to the privacy policy to continue.")
+      setError("You must agree to the privacy policy to continue")
       return
     }
 
-    setIsSubmitting(true)
-    setError(null)
-
     try {
+      if (!createLead) {
+        throw new Error("Service temporarily unavailable. Please try again later.")
+      }
+
       await createLead({
         serviceSlug,
         customerName: formData.name,
@@ -76,8 +76,9 @@ export function HeroWithForm({
       }, 2000)
     } catch (error) {
       console.error("Failed to submit lead:", error)
-      setError("Failed to submit your request. Please try again or call us directly at (726) 207-1007.")
-      setIsSubmitting(false)
+      setError(
+        error instanceof Error ? error.message : "Failed to submit your request. Please try again or call us directly.",
+      )
     }
   }
 
@@ -207,41 +208,44 @@ export function HeroWithForm({
                       />
                     </div>
 
-                    <div className="flex items-start gap-3 rounded-md bg-muted/50 p-4">
+                    <div className="flex items-start space-x-3 pt-2">
                       <Checkbox
-                        id="privacy"
+                        id="privacy-consent"
                         checked={privacyConsent}
-                        onCheckedChange={(checked) => setPrivacyConsent(checked === true)}
+                        onCheckedChange={(checked) => setPrivacyConsent(checked as boolean)}
                         required
                       />
-                      <div className="space-y-1">
-                        <Label htmlFor="privacy" className="text-sm font-normal cursor-pointer">
-                          I consent to One Detail At A Time collecting and storing my personal information for the
-                          purpose of contacting me about services. *
-                        </Label>
-                        <p className="text-xs text-muted-foreground">
-                          Your data will be handled securely according to our{" "}
-                          <Link href="/privacy" className="text-primary hover:underline">
+                      <div className="space-y-1 leading-none">
+                        <Label htmlFor="privacy-consent" className="text-sm cursor-pointer">
+                          I agree to the{" "}
+                          <Link href="/privacy-policy" className="text-primary hover:underline" target="_blank">
                             Privacy Policy
-                          </Link>
-                          . We will never sell your information to third parties.
-                        </p>
+                          </Link>{" "}
+                          and consent to One Detail At A Time collecting and using my personal information to provide
+                          services and send appointment communications. *
+                        </Label>
                       </div>
                     </div>
 
                     {error && (
-                      <div className="rounded-md bg-destructive/10 border border-destructive/20 p-3 text-sm text-destructive">
+                      <div className="rounded-lg bg-destructive/10 border border-destructive/20 p-3 text-sm text-destructive">
                         {error}
                       </div>
                     )}
 
-                    <Button type="submit" size="lg" className="w-full text-lg font-semibold" disabled={isSubmitting}>
-                      {isSubmitting ? "Submitting..." : "Get My Free Quote"}
+                    <Button type="submit" size="lg" className="w-full text-lg font-semibold" disabled={!privacyConsent}>
+                      Get My Free Quote
                     </Button>
 
-                    <p className="text-center text-xs text-muted-foreground">
-                      A 20% deposit is required to schedule your appointment. By submitting, you agree to be contacted.
-                    </p>
+                    <div className="space-y-2">
+                      <p className="text-center text-xs text-muted-foreground">
+                        <strong>Data Protection:</strong> Your information is encrypted and stored securely. We will
+                        never sell or share your data with third parties without your consent.
+                      </p>
+                      <p className="text-center text-xs text-muted-foreground">
+                        A 20% deposit is required to schedule your appointment.
+                      </p>
+                    </div>
                   </form>
                 </>
               ) : (
